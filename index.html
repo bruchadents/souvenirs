@@ -1,5 +1,46 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0e7"><title>Un petit morceau de ton rire — Sacha</title>
-<style>
-:root{color-scheme:light;--ink:#302d29;--muted:#716454;--paper:#f5f0e7}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:36px 22px}main{max-width:620px;width:100%;margin:auto}.eyebrow{font-family:Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;font-size:.62rem;color:var(--muted);line-height:1.9}h1{font-size:clamp(2.1rem,7vw,3.8rem);font-weight:400;font-style:italic;line-height:1.2;margin:44px auto 28px}p{font-size:1.12rem;line-height:1.85;margin:0 auto 30px}.rule{width:42px;height:1px;background:#a99c8f;margin:36px auto}audio{display:block;width:min(100%,410px);margin:38px auto 20px;accent-color:var(--ink)}#status{font-size:.92rem;color:var(--muted)}.signature{font-size:1.2rem;font-style:italic;margin-top:45px}footer{margin-top:42px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.12em}
-</style></head><body><main><div class="eyebrow">Elle, avant que tu t’en souviennes.</div><h1>Un petit morceau<br>de ton rire.</h1><p>Il y a des instants que les mots ne suffisent pas à raconter.<br>Alors nous avons gardé celui-ci, pour pouvoir l’écouter encore.</p><div class="rule"></div><audio controls preload="metadata" playsinline aria-label="Écouter le rire de Sacha"><source src="./sacha-rire.m4a" type="audio/mp4">Votre navigateur ne prend pas en charge la lecture audio.</audio><p id="status" role="status">Appuie sur lecture pour retrouver ce souvenir.</p><div class="signature">Avec tout notre amour.</div><footer>SACHA · 2026</footer></main><script>const a=document.querySelector('audio'),s=document.getElementById('status');a.addEventListener('play',()=>s.textContent='Lecture en cours.');a.addEventListener('pause',()=>{if(!a.ended)s.textContent='Lecture en pause.'});a.addEventListener('ended',()=>s.textContent='Tu peux réécouter ce petit morceau de rire.');a.addEventListener('error',()=>s.textContent='Le souvenir audio n’est pas encore disponible.');a.querySelector('source').addEventListener('error',()=>s.textContent='Le souvenir audio n’est pas encore disponible.');</script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e7">
+  <title>Un câlin avec maman — Sacha</title>
+  <style>
+    :root { color-scheme: light; --ink: #302d29; --muted: #716454; --paper: #f5f0e7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 24px 16px; background: var(--paper); color: var(--ink); text-align: center; font-family: Georgia, 'Times New Roman', serif; }
+    main { max-width: 620px; margin: auto; }
+    .eyebrow { font: .65rem/1.9 Arial, sans-serif; letter-spacing: .21em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(2rem, 7vw, 3.3rem); font-weight: 400; font-style: italic; line-height: 1.12; margin: 18px 0 12px; }
+    p { font-size: 1.07rem; line-height: 1.5; margin: 0 0 18px; }
+    video { display: block; width: min(100%, 345px, 35vh); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; background: #302d29; }
+    a { color: var(--muted); text-underline-offset: .2em; }
+    #status { margin: 12px 0; font-size: .94rem; color: var(--muted); }
+    .direct { font: .875rem/1.5 Arial, sans-serif; }
+    .signature { margin: 26px 0 8px; font-style: italic; }
+    footer { color: var(--muted); font: .7rem/1.5 Arial, sans-serif; letter-spacing: .12em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Elle, avant que tu t’en souviennes.</div>
+    <h1>Un câlin avec maman.</h1>
+    <p>Sacha, regarde ce sourire que tu as dans les bras de ta maman.</p>
+    <video controls playsinline preload="metadata" width="720" height="1280" aria-label="Sacha dans les bras de sa maman" src="./souvenir.mp4"></video>
+    <p id="status" role="status">Appuie sur lecture pour revoir ce moment.</p>
+    <p class="direct"><a href="./souvenir.mp4">Ouvrir la vidéo directement</a></p>
+    <p class="signature">Avec tout notre amour.</p>
+    <footer>SACHA · 2026</footer>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const status = document.getElementById('status');
+    video.addEventListener('play', () => { status.textContent = 'Lecture en cours.'; });
+    video.addEventListener('pause', () => {
+      if (!video.ended) status.textContent = 'Lecture en pause.';
+    });
+    video.addEventListener('ended', () => { status.textContent = 'Tu peux revoir ce câlin.'; });
+    video.addEventListener('error', () => { status.textContent = 'Si la lecture ne démarre pas, ouvre la vidéo avec le lien ci-dessous.'; });
+  </script>
+</body>
+</html>
